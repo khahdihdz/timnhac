@@ -1,0 +1,115 @@
+# =====================================================================
+# Tìm Nhạc — GitHub Actions workflow mẫu / sample workflow
+# =====================================================================
+# Đặt file này trong repo của bạn tại đúng đường dẫn:
+# Place this file in your repo at exactly this path:
+#
+#     .github/workflows/deploy.yml
+#
+# Cách hoạt động / How it works:
+# 1. Tạo các Secret trong repo: Settings → Secrets and variables →
+#    Actions → New repository secret, với tên / names:
+#      AUDD_API_TOKEN     (api_token của AudD / AudD api_token)
+#      ACOUSTID_API_KEY   (API key của AcoustID / AcoustID API key)
+#      DEFAULT_ENGINE     (tùy chọn / optional: auto | audd | acoustid)
+#      DEFAULT_LANG       (tùy chọn / optional: vi | en)
+# 2. Đặt Settings → Pages → Build and deployment → Source =
+#    "GitHub Actions", rồi push lên nhánh main.
+#    Set Settings → Pages → Source to "GitHub Actions", then push to main.
+# 3. Trang tĩnh không đọc được GitHub Secrets khi đang chạy, nên lúc
+#    build workflow sẽ TIÊM THẲNG các Secret vào file assets/app.js của
+#    bản deploy (thay các chuỗi placeholder __TIMNHAC_...__), rồi mới
+#    publish. Repo không chứa key thật, cũng không có file env hay file
+#    cấu hình key nào phải sửa tay — đổi key chỉ cần sửa Secret rồi
+#    chạy lại workflow.
+#    A static page cannot read GitHub Secrets at runtime, so at build
+#    time the workflow INJECTS the Secrets directly into the deployed
+#    copy of assets/app.js (replacing the __TIMNHAC_...__ placeholder
+#    strings) before publishing. The repo holds no real key and no env
+#    or key config file to edit by hand — rotating a key means editing
+#    a Secret and re-running the workflow.
+#
+# ƯU TIÊN / PRIORITY: key Secret ở đây chỉ là key DÙNG THỬ (Demo) cho
+# khách chưa có key riêng. Key người dùng tự nhập trong Cài đặt của app
+# (frontend, lưu trên máy họ) luôn được ƯU TIÊN dùng trước; kết quả nhận
+# diện bằng key Secret được gắn nhãn Demo trong app.
+# Secret keys here are TRIAL (Demo) keys only, for visitors without
+# their own key. A key a user enters in the app's Settings (frontend,
+# stored on their device) always takes PRIORITY; results identified
+# with a Secret key are labelled Demo in the app.
+#
+# LƯU Ý / NOTE: key sau khi tiêm nằm trong bản build đã deploy, và trang
+# tĩnh được tải công khai — ai mở app cũng xem được key trong bản đã
+# deploy. Secrets giữ key ngoài mã nguồn repo, không giấu được key khỏi
+# người mở trang. Chỉ để key miễn phí / bị giới hạn trong Secrets.
+# Injected keys live in the deployed build, and a static page is served
+# publicly — anyone opening the app can view keys in the deployed copy.
+# Secrets keep keys out of the repo source only. Only use free /
+# restricted keys.
+# =====================================================================
+
+name: Deploy Tim Nhac to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Inject Secrets into the build (assets/app.js)
+        env:
+          AUDD_API_TOKEN: ${{ secrets.AUDD_API_TOKEN }}
+          ACOUSTID_API_KEY: ${{ secrets.ACOUSTID_API_KEY }}
+          TIMNHAC_DEFAULT_ENGINE: ${{ secrets.DEFAULT_ENGINE }}
+          TIMNHAC_DEFAULT_LANG: ${{ secrets.DEFAULT_LANG }}
+        run: |
+          node <<'EOF'
+          const fs = require("fs");
+          const path = "assets/app.js";
+          let src = fs.readFileSync(path, "utf8");
+          const subs = [
+            ['"__TIMNHAC_AUDD_API_TOKEN__"', JSON.stringify(process.env.AUDD_API_TOKEN || "")],
+            ['"__TIMNHAC_ACOUSTID_API_KEY__"', JSON.stringify(process.env.ACOUSTID_API_KEY || "")],
+            ['"__TIMNHAC_DEFAULT_ENGINE__"', JSON.stringify(process.env.TIMNHAC_DEFAULT_ENGINE || "")],
+            ['"__TIMNHAC_DEFAULT_LANG__"', JSON.stringify(process.env.TIMNHAC_DEFAULT_LANG || "")]
+          ];
+          for (const pair of subs) {
+            if (!src.includes(pair[0])) {
+              console.error("Placeholder not found in " + path + ": " + pair[0]);
+              process.exit(1);
+            }
+            src = src.split(pair[0]).join(pair[1]);
+          }
+          fs.writeFileSync(path, src);
+          console.log("Secrets injected into " + path + " (values not printed).");
+          EOF
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

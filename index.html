@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0d1030" />
+    <meta name="description" content="Tìm Nhạc — nghe một đoạn nhạc và nhận diện tên bài hát, ca sĩ, album qua AudD API hoặc AcoustID miễn phí. Song Finder: hear a short clip and identify the song title, artist and album via AudD or free AcoustID. Ghi âm từ micro hoặc tải file lên / Record from the microphone or upload a file." />
+    <meta property="og:title" content="Tìm Nhạc — Nhận diện bài hát | Song Finder" />
+    <meta property="og:description" content="Nghe nhạc, nhận diện bài hát trong vài giây: tên bài, ca sĩ, album và link nghe trên Apple Music, Spotify, Deezer. Hear a song, know its name in seconds." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="assets/og-image.png" />
+    <link rel="icon" href="data:," />
+    <link rel="manifest" href="assets/manifest.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <title>Tìm Nhạc — Nhận diện bài hát | Song Finder</title>
+    <link rel="stylesheet" href="assets/styles.css?v=23" />
+    <style>
+      /* Critical contact-button styles live in the page itself so the button
+         can never render broken (giant icon, plain link) if a stale cached
+         copy of the external stylesheet is served alongside this HTML. */
+      .contact-fab {
+        position: fixed;
+        right: max(16px, env(safe-area-inset-right, 0px));
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+        z-index: 45;
+        display: inline-flex; align-items: center; gap: 8px;
+        min-height: 48px;
+        padding: 10px 16px 10px 12px;
+        border-radius: 999px;
+        background: #1877f2;
+        color: #fff;
+        font-size: 0.88rem; font-weight: 700; line-height: 1;
+        text-decoration: none;
+        box-shadow: 0 10px 26px rgba(24, 119, 242, 0.42), 0 4px 12px rgba(2, 4, 18, 0.4);
+      }
+      .contact-fab svg { width: 22px; height: 22px; flex: 0 0 auto; }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M9 18.5a3 3 0 1 1-2-2.83V5.2c0-.4.26-.77.63-.9L19 2.06c.55-.14 1 .3 1 .87V15.5a3 3 0 1 1-2-2.83V6.11l-9 2.25v10.14Z" fill="#fff"/></svg>
+          </span>
+          <h1>Tìm Nhạc<small data-i18n="brandSub">Nhận diện bài hát qua đoạn nhạc</small></h1>
+        </div>
+        <div class="nav-wrap">
+          <button class="menu-btn" id="btnMenu" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="navMenu" aria-label="Mở menu điều hướng" data-i18n-aria="menuAria">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <span data-i18n="menuLabel">Menu</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="nav-menu" id="navMenu" hidden aria-label="Điều hướng chính" data-i18n-aria="navMainAria">
+          <button class="nav-item" id="btnHome" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10.5 9-7 9 7"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+            <span data-i18n="navHome">Trang chủ</span>
+          </button>
+          <button class="nav-item" id="btnHistory" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 3"/></svg>
+            <span data-i18n="navHistory">Lịch sử</span>
+            <span class="count" id="histCount" hidden>0</span>
+          </button>
+          <button class="nav-item" id="btnSettings" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span data-i18n="navSettings">Cài đặt</span>
+          </button>
+          <a class="nav-item" id="btnDonate" href="https://khahdihdz.github.io" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            <span data-i18n="navDonate">Ủng hộ</span>
+            <svg class="donate-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </a>
+          <div class="nav-divider" aria-hidden="true"></div>
+          <div class="nav-lang">
+            <span class="nav-lang-label" id="langLabel" data-i18n="language">Ngôn ngữ</span>
+            <div class="lang-switch" role="group" aria-labelledby="langLabel">
+              <button class="lang-btn" id="langVi" type="button" aria-pressed="true">VI · Tiếng Việt</button>
+              <button class="lang-btn" id="langEn" type="button" aria-pressed="false">EN · English</button>
+            </div>
+          </div>
+        </nav>
+
+    <main>
+      <!-- ============ HOME VIEW ============ -->
+      <div id="viewHome">
+        <section class="stage" aria-label="Ghi âm để nhận diện" data-i18n-aria="stageAria">
+          <p class="status-text" id="statusText" data-i18n="statusIdle">Chạm để nghe nhạc quanh bạn</p>
+          <p class="status-sub" id="statusSub" data-i18n="statusIdleSub">Đưa điện thoại lại gần nguồn nhạc rồi bấm nút — app sẽ ghi 10 giây và tìm tên bài hát.</p>
+
+          <div class="rec-wrap" id="recWrap">
+            <svg class="rec-ring" viewBox="0 0 216 216" aria-hidden="true">
+              <defs>
+                <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#38bdf8" />
+                  <stop offset="100%" stop-color="#f472b6" />
+                </linearGradient>
+              </defs>
+              <circle class="track" cx="108" cy="108" r="102" />
+              <circle class="prog" id="ringProg" cx="108" cy="108" r="102" stroke-dasharray="641" stroke-dashoffset="641" />
+            </svg>
+            <span class="pulse"></span><span class="pulse2"></span>
+            <button class="rec-btn" id="recBtn" type="button" aria-label="Bắt đầu ghi âm nhận diện" data-i18n-aria="recStartAria">
+              <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 0 0 3.5-3.5V6a3.5 3.5 0 1 0-7 0v6A3.5 3.5 0 0 0 12 15.5Z"/><path d="M18.6 11.4a1 1 0 0 0-1.97.3 4.63 4.63 0 0 1-9.26 0 1 1 0 1 0-1.97-.3A6.63 6.63 0 0 0 11 17.92V20H8.5a1 1 0 1 0 0 2h7a1 1 0 1 0 0-2H13v-2.08a6.63 6.63 0 0 0 5.6-6.52Z"/></svg>
+            </button>
+            <div class="countdown" id="countdown" aria-live="polite"></div>
+          </div>
+
+          <div class="wave-box">
+            <canvas id="wave" width="520" height="74" aria-hidden="true"></canvas>
+            <p class="wave-hint" id="waveHint" data-i18n="waveHintIdle">Sóng âm sẽ chạy theo nhạc khi đang ghi</p>
+          </div>
+
+          <div class="msg error" id="errorBox" role="alert"></div>
+          <div class="msg info" id="infoBox" role="status"></div>
+
+          <div class="upload-zone" id="uploadZone">
+            <p data-i18n-html="uploadHtml"><strong>Hoặc tải file nhạc lên</strong> — chọn file MP3, WAV, M4A… hoặc kéo thả file vào khung này. AudD nhận tối đa 25 giây đầu của file; AcoustID tạo vân tay ngay trên máy, không tải file lên.</p>
+            <p class="small" data-i18n="uploadSmall">Không cần micro vẫn nhận diện được bằng cách này.</p>
+            <button class="btn" id="btnPickFile" type="button" data-i18n="pickFile">Chọn file nhạc</button>
+            <input type="file" id="fileInput" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" hidden />
+            <div class="file-name" id="fileName"></div>
+          </div>
+        </section>
+
+        <section id="resultSection" hidden aria-label="Kết quả nhận diện" data-i18n-aria="resultAria"></section>
+      </div>
+
+      <!-- ============ HISTORY VIEW ============ -->
+      <div id="viewHistory" hidden>
+        <div class="view-head">
+          <h2 data-i18n="historyTitle">Lịch sử nhận diện</h2>
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+            <input type="search" id="histSearch" placeholder="Tìm bài hát, ca sĩ… (không cần dấu)" aria-label="Tìm trong lịch sử" data-i18n-ph="histSearchPh" data-i18n-aria="histSearchAria" />
+          </div>
+          <button class="btn ghost" id="btnClearHistory" type="button" data-i18n="clearAll">Xóa toàn bộ</button>
+        </div>
+        <p style="color:var(--ink-faint);font-size:.82rem;margin:4px 0 0;" data-i18n="histNote">Lưu tối đa 50 kết quả gần nhất trên máy này — đóng trang mở lại vẫn còn. Bấm vào một mục để xem lại chi tiết.</p>
+        <div class="hist-grid" id="histGrid"></div>
+        <div class="empty" id="histEmpty">Chưa có bài hát nào được nhận diện.<br />Quay lại trang chính, bấm nút micro và để app nghe một đoạn nhạc nhé.</div>
+      </div>
+    </main>
+
+    <footer data-i18n-html="footerHtml">
+      © 2026 Tìm Nhạc — nghe nhạc, biết ngay tên bài.<br />
+      Nhận diện bởi <a href="https://audd.io" target="_blank" rel="noopener">AudD</a> và <a href="https://acoustid.org" target="_blank" rel="noopener">AcoustID</a> (miễn phí) · Cần hỗ trợ hoặc góp ý? Bấm nút <strong>Liên hệ</strong> ở góc dưới bên phải, hoặc nhắn qua <a href="https://facebook.com/khahdihdz" target="_blank" rel="noopener">Facebook</a>.
+    </footer>
+
+    <!-- ============ FLOATING CONTACT BUTTON (bottom-right) ============ -->
+    <a class="contact-fab" id="btnContact" href="https://facebook.com/khahdihdz" target="_blank" rel="noopener" aria-label="Liên hệ qua Facebook (mở tab mới)" data-i18n-aria="contactAria">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21.9v-7.1h2.38l.36-2.77H13.5V10.26c0-.8.22-1.35 1.37-1.35h1.47V6.43c-.25-.03-1.13-.11-2.14-.11-2.12 0-3.57 1.29-3.57 3.67v2.04H8.25v2.77h2.38v7.1a10 10 0 0 0 2.87 0Z"/></svg>
+      <span data-i18n="contactLabel">Liên hệ</span>
+    </a>
+
+    <!-- ============ DEMO POPUP ============ -->
+    <div class="demo-popup-backdrop" id="demoPopup" role="dialog" aria-modal="true" aria-labelledby="demoPopupTitle" hidden>
+      <div class="demo-popup" id="tokenBanner">
+        <button class="modal-close" id="btnCloseDemoPopup" type="button" aria-label="Đóng thông báo Demo" data-i18n-aria="demoCloseAria">✕</button>
+        <span class="tag" id="bannerTag">Demo</span>
+        <h2 id="demoPopupTitle" data-i18n="demoPopupTitle">Bạn đang ở chế độ Demo</h2>
+        <p id="bannerText"><strong>Đang ở chế độ Demo — chưa kết nối API thật.</strong> Nhập API token của AudD hoặc API key miễn phí của AcoustID trong Cài đặt để nhận diện nhạc thật. Chưa có key vẫn ghi âm và xem trước giao diện kết quả được.</p>
+        <div class="demo-popup-actions">
+          <button class="btn" id="btnAddToken" type="button">Nhập API token</button>
+          <button class="btn ghost" id="btnPreviewDemo" type="button" data-i18n="previewDemo">Xem kết quả mẫu</button>
+          <button class="btn ghost" id="btnDismissDemo" type="button" data-i18n="demoLater">Để sau</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ SETTINGS MODAL ============ -->
+    <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal">
+        <button class="modal-close" id="btnCloseSettings" type="button" aria-label="Đóng cài đặt" data-i18n-aria="closeAria">✕</button>
+        <h2 id="settingsTitle" data-i18n="settingsTitle">Cài đặt</h2>
+        <p data-i18n="settingsIntro">Kết nối AudD và / hoặc AcoustID để nhận diện nhạc thật. Shazam không có API công khai, nên Tìm Nhạc dùng hai engine này: AudD mạnh với đoạn thu qua micro, AcoustID miễn phí và hợp với file nhạc sạch.</p>
+
+        <label for="tokenInput" data-i18n="tokenLabel">API token của AudD</label>
+        <input type="password" id="tokenInput" placeholder="Dán api_token của bạn vào đây" autocomplete="off" spellcheck="false" data-i18n-ph="tokenPh" />
+        <p class="fine" data-i18n-html="tokenFineHtml">Token được lưu trên máy này trong localStorage của trình duyệt và chỉ được gửi tới api.audd.io khi bạn nhận diện nhạc — không qua máy chủ trung gian nào khác. Lịch sử nhận diện cũng được lưu trên máy này, đóng trang mở lại vẫn còn. Bấm <strong>Xóa token</strong> để gỡ token khỏi máy.</p>
+        <div class="row">
+          <button class="btn" id="btnSaveToken" type="button" data-i18n="saveToken">Lưu token</button>
+          <button class="btn ghost" id="btnClearToken" type="button" data-i18n="clearToken">Xóa token</button>
+        </div>
+
+        <h3 data-i18n="engineTitle">Engine nhận diện</h3>
+        <label for="engineSelect" data-i18n="engineLabel">Ưu tiên dùng</label>
+        <select id="engineSelect">
+          <option value="auto" data-i18n="engineAuto">Tự động (khuyên dùng)</option>
+          <option value="audd" data-i18n="engineAuddOpt">Chỉ AudD</option>
+          <option value="acoustid" data-i18n="engineAcoustOpt">Chỉ AcoustID (miễn phí)</option>
+        </select>
+        <p class="fine" data-i18n="engineNote">Tự động: tải file lên sẽ thử AcoustID miễn phí trước, ghi âm micro thử AudD trước; engine còn lại sẽ thử tiếp nếu engine đầu không nhận ra bài.</p>
+
+        <h3 data-i18n="acoustTitle">AcoustID — engine miễn phí</h3>
+        <p data-i18n="acoustIntro">AcoustID nhận diện bằng vân tay âm thanh (Chromaprint) tra trong cơ sở dữ liệu MusicBrainz — miễn phí cho dùng phi thương mại, không tính tiền theo lượt. Vân tay được tạo ngay trong trình duyệt: file nhạc của bạn không rời khỏi máy, chỉ vân tay ẩn danh được gửi đi. AcoustID hợp nhất với file nhạc sạch; bản thu qua micro lẫn tạp âm thường khó nhận hơn AudD.</p>
+
+        <label for="acoustidInput" data-i18n="acoustLabel">API key của AcoustID (client key)</label>
+        <input type="password" id="acoustidInput" placeholder="Dán API key của AcoustID vào đây" autocomplete="off" spellcheck="false" data-i18n-ph="acoustPh" />
+        <p class="fine" data-i18n-html="acoustFineHtml">Key được lưu trên máy này trong localStorage và chỉ được gửi tới api.acoustid.org khi bạn nhận diện bằng AcoustID. Bấm <strong>Xóa key</strong> để gỡ key khỏi máy.</p>
+        <div class="row">
+          <button class="btn" id="btnSaveAcoustid" type="button" data-i18n="saveAcoust">Lưu key</button>
+          <button class="btn ghost" id="btnClearAcoustid" type="button" data-i18n="clearAcoust">Xóa key</button>
+        </div>
+
+        <h3 data-i18n="howAcoustTitle">Cách lấy API key AcoustID miễn phí</h3>
+        <ol>
+          <li data-i18n-html="howAcoust1">Vào <a href="https://acoustid.org/new-application" target="_blank" rel="noopener">acoustid.org/new-application</a>, đăng nhập (tạo tài khoản AcoustID / MusicBrainz nếu chưa có) và đăng ký một application — miễn phí.</li>
+          <li data-i18n-html="howAcoust2">Sao chép <strong>API key</strong> (client key) của application vừa tạo.</li>
+          <li data-i18n-html="howAcoust3">Dán key vào ô trên rồi bấm <strong>Lưu key</strong>. AcoustID miễn phí cho mục đích phi thương mại; vui lòng không dùng key cho ứng dụng thương mại.</li>
+        </ol>
+
+        <h3 data-i18n="howTokenTitle">Cách lấy token miễn phí</h3>
+        <ol>
+          <li data-i18n-html="howToken1">Vào <a href="https://audd.io" target="_blank" rel="noopener">audd.io</a>, đăng ký tài khoản miễn phí.</li>
+          <li data-i18n-html="howToken2">Trong trang quản trị của AudD, sao chép <strong>api_token</strong> của bạn.</li>
+          <li data-i18n-html="howToken3">Dán token vào ô trên rồi bấm <strong>Lưu token</strong>. Gói miễn phí có giới hạn lượt nhận diện mỗi tháng — hết lượt API sẽ báo lỗi và app hiển thị rõ.</li>
+        </ol>
+
+        <h3 data-i18n="micTitle">Quyền micro</h3>
+        <p data-i18n="micText">App chỉ xin quyền micro khi bạn bấm nút ghi âm. Nếu đã từ chối trước đó, hãy bật lại micro cho trang này trong cài đặt trình duyệt (biểu tượng ổ khóa / cài đặt trang ở thanh địa chỉ). Không dùng được micro thì vẫn nhận diện bằng cách tải file lên.</p>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script src="assets/chromaprint.js"></script>
+    <script src="assets/app.js?v=23"></script>
+  </body>
+</html>
