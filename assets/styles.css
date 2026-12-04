@@ -73,10 +73,11 @@ input, select, textarea { font-size: 1rem; }
 .brand .logo {
   width: 34px; height: 34px; flex: 0 0 auto;
   border-radius: 10px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  overflow: hidden;
   display: grid; place-items: center;
   box-shadow: 0 4px 14px rgba(56, 189, 248, 0.32);
 }
+.brand .logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .brand .logo svg { width: 20px; height: 20px; }
 .brand h1 {
   font-size: 1rem; margin: 0; font-weight: 800; letter-spacing: 0.2px;
