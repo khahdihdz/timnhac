@@ -5,25 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#0d1030" />
-    <meta name="description" content="FindMusic — nghe một đoạn nhạc và nhận diện tên bài hát, ca sĩ, album qua AudD API hoặc AcoustID miễn phí. Song Finder: hear a short clip and identify the song title, artist and album via AudD or free AcoustID. Ghi âm từ micro hoặc tải file lên / Record from the microphone or upload a file." />
-    <meta property="og:title" content="FindMusic — Nhận diện bài hát | Song Finder" />
+    <meta name="description" content="FindMusik — nghe một đoạn nhạc và nhận diện tên bài hát, ca sĩ, album qua AudD API hoặc AcoustID miễn phí. Song Finder: hear a short clip and identify the song title, artist and album via AudD or free AcoustID. Ghi âm từ micro hoặc tải file lên / Record from the microphone or upload a file." />
+    <meta property="og:title" content="FindMusik — Nhận diện bài hát | Song Finder" />
     <meta property="og:description" content="Nghe nhạc, nhận diện bài hát trong vài giây: tên bài, ca sĩ, album và link nghe trên Apple Music, Spotify, Deezer. Hear a song, know its name in seconds." />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://findmusic-khahdihdzs-projects.vercel.app/" />
-    <meta property="og:image" content="https://findmusic-khahdihdzs-projects.vercel.app/assets/og-image.png" />
+    <meta property="og:url" content="https://findmusik.vercel.app/" />
+    <meta property="og:image" content="https://findmusik.vercel.app/assets/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="FindMusic — Nghe nhạc, biết ngay tên bài / Hear a song, know its name" />
+    <meta property="og:image:alt" content="FindMusik — Nghe nhạc, biết ngay tên bài / Hear a song, know its name" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="FindMusic — Nhận diện bài hát | Song Finder" />
+    <meta name="twitter:title" content="FindMusik — Nhận diện bài hát | Song Finder" />
     <meta name="twitter:description" content="Nghe nhạc, nhận diện bài hát trong vài giây: tên bài, ca sĩ, album và link nghe trên Apple Music, Spotify, Deezer. Hear a song, know its name in seconds." />
-    <meta name="twitter:image" content="https://findmusic-khahdihdzs-projects.vercel.app/assets/og-image.png" />
+    <meta name="twitter:image" content="https://findmusik.vercel.app/assets/og-image.png" />
     <link rel="icon" type="image/webp" href="icon.webp" />
     <link rel="manifest" href="assets/manifest.webmanifest" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <title>FindMusic — Nhận diện bài hát | Song Finder</title>
+    <title>FindMusik — Nhận diện bài hát | Song Finder</title>
     <link rel="stylesheet" href="assets/styles.css?v=23" />
     <style>
       /* Critical contact-button styles live in the page itself so the button
@@ -54,7 +54,7 @@
           <span class="logo" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none"><path d="M9 18.5a3 3 0 1 1-2-2.83V5.2c0-.4.26-.77.63-.9L19 2.06c.55-.14 1 .3 1 .87V15.5a3 3 0 1 1-2-2.83V6.11l-9 2.25v10.14Z" fill="#fff"/></svg>
           </span>
-          <h1>FindMusic<small data-i18n="brandSub">Nhận diện bài hát qua đoạn nhạc</small></h1>
+          <h1>FindMusik<small data-i18n="brandSub">Nhận diện bài hát qua đoạn nhạc</small></h1>
         </div>
         <div class="nav-wrap">
           <button class="menu-btn" id="btnMenu" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="navMenu" aria-label="Mở menu điều hướng" data-i18n-aria="menuAria">
@@ -157,7 +157,7 @@
     </main>
 
     <footer data-i18n-html="footerHtml">
-      © 2026 FindMusic — nghe nhạc, biết ngay tên bài.<br />
+      © 2026 FindMusik — nghe nhạc, biết ngay tên bài.<br />
       Nhận diện bởi <a href="https://audd.io" target="_blank" rel="noopener">AudD</a> và <a href="https://acoustid.org" target="_blank" rel="noopener">AcoustID</a> (miễn phí) · Cần hỗ trợ hoặc góp ý? Bấm nút <strong>Liên hệ</strong> ở góc dưới bên phải, hoặc nhắn qua <a href="https://facebook.com/khahdihdz" target="_blank" rel="noopener">Facebook</a>.
     </footer>
 
@@ -187,7 +187,7 @@
       <div class="modal">
         <button class="modal-close" id="btnCloseSettings" type="button" aria-label="Đóng cài đặt" data-i18n-aria="closeAria">✕</button>
         <h2 id="settingsTitle" data-i18n="settingsTitle">Cài đặt</h2>
-        <p data-i18n="settingsIntro">Kết nối AudD và / hoặc AcoustID để nhận diện nhạc thật. Shazam không có API công khai, nên FindMusic dùng hai engine này: AudD mạnh với đoạn thu qua micro, AcoustID miễn phí và hợp với file nhạc sạch.</p>
+        <p data-i18n="settingsIntro">Kết nối AudD và / hoặc AcoustID để nhận diện nhạc thật. Shazam không có API công khai, nên FindMusik dùng hai engine này: AudD mạnh với đoạn thu qua micro, AcoustID miễn phí và hợp với file nhạc sạch.</p>
 
         <label for="tokenInput" data-i18n="tokenLabel">API token của AudD</label>
         <input type="password" id="tokenInput" placeholder="Dán api_token của bạn vào đây" autocomplete="off" spellcheck="false" data-i18n-ph="tokenPh" />
