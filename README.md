@@ -1,10 +1,10 @@
-# Tìm Nhạc — Webapp nhận diện bài hát / Song Finder
+# FindMusic — Webapp nhận diện bài hát / Song Finder
 
 Webapp tĩnh (HTML + CSS + JavaScript thuần, không backend, không build step ở phía người dùng) nhận diện bài hát từ đoạn ghi âm micro hoặc file nhạc tải lên, dùng **hai engine**: **AudD API** (mạnh với đoạn thu qua micro) và **AcoustID** (miễn phí cho dùng phi thương mại, hợp với file nhạc sạch — vân tay Chromaprint được tạo ngay trong trình duyệt bằng WebAssembly, file nhạc không rời khỏi máy). Shazam không có API công khai nên đây là các lựa chọn chạy được hoàn toàn trên trang tĩnh.
 
 **Song ngữ Việt – Anh:** toàn bộ giao diện có 2 ngôn ngữ. Mở **Menu** ở góc phải header → mục **Ngôn ngữ / Language** → chọn **VI · Tiếng Việt** hoặc **EN · English**. Lựa chọn được lưu trên máy (localStorage, key `timnhac:lang`); lần đầu mở app sẽ tự theo ngôn ngữ trình duyệt (trình duyệt tiếng Anh sẽ vào thẳng giao diện English). Tất cả mục ở header (Trang chủ, Lịch sử, Cài đặt, Ngôn ngữ) đều nằm gọn trong Menu này.
 
-> **English:** Tìm Nhạc is a static song-recognition web app (like Shazam) powered by two engines: the AudD API (best for microphone recordings) and AcoustID (free for non-commercial use, best for clean music files — its Chromaprint fingerprint is computed in your browser via WebAssembly, so your file never leaves your device). Record 10 seconds from the microphone or upload a music file to get the song title, artist, album and listening links. Switch the interface language anytime from the **Menu** in the top-right header → **Language** → **EN · English**. Your choice is remembered on this device, and first-time visitors with an English browser get the English UI automatically. Enter an AudD `api_token` (audd.io) and / or a free AcoustID API key (acoustid.org/new-application) in **Settings** to enable real recognition; without any key the app runs in a clearly labelled Demo mode.
+> **English:** FindMusic is a static song-recognition web app (like Shazam) powered by two engines: the AudD API (best for microphone recordings) and AcoustID (free for non-commercial use, best for clean music files — its Chromaprint fingerprint is computed in your browser via WebAssembly, so your file never leaves your device). Record 10 seconds from the microphone or upload a music file to get the song title, artist, album and listening links. Switch the interface language anytime from the **Menu** in the top-right header → **Language** → **EN · English**. Your choice is remembered on this device, and first-time visitors with an English browser get the English UI automatically. Enter an AudD `api_token` (audd.io) and / or a free AcoustID API key (acoustid.org/new-application) in **Settings** to enable real recognition; without any key the app runs in a clearly labelled Demo mode.
 
 ## Cấu trúc file
 
@@ -45,7 +45,7 @@ Cách thiết lập:
 1. Trong repo, vào **Settings → Secrets and variables → Actions → New repository secret** và tạo các secret ở bảng trên.
 2. Đặt file workflow mẫu `assets/github-pages.yml` vào repo tại đúng đường dẫn **`.github/workflows/deploy.yml`** (tải file này ngay trong app: **Menu → Cài đặt → mục "Đưa app lên GitHub Pages" → Tải workflow mẫu (.yml)**).
 3. Vào **Settings → Pages → Build and deployment → Source**, chọn **GitHub Actions**.
-4. Push lên nhánh `main` (hoặc chạy tay ở tab **Actions → Deploy Tim Nhac to GitHub Pages → Run workflow**). Workflow sẽ: checkout repo → tiêm Secrets vào bản build (giá trị secret không in ra log; thiếu placeholder thì workflow báo lỗi và dừng) → deploy lên GitHub Pages.
+4. Push lên nhánh `main` (hoặc chạy tay ở tab **Actions → Deploy FindMusic to GitHub Pages → Run workflow**). Workflow sẽ: checkout repo → tiêm Secrets vào bản build (giá trị secret không in ra log; thiếu placeholder thì workflow báo lỗi và dừng) → deploy lên GitHub Pages.
 
 Từ đó, đổi key chỉ cần sửa Secret trong repo rồi chạy lại workflow. **Thứ tự ưu tiên key:** key người dùng tự nhập trong Cài đặt trên máy của họ (frontend) **luôn được ưu tiên dùng trước**; key Secret được tiêm của bản deploy **chỉ dùng để dùng thử (Demo)** cho người chưa có key riêng — kết quả nhận diện bằng key Secret được gắn nhãn "Demo · qua key Secret", và popup Demo cũng hiện ở chế độ này để mời người dùng nhập key riêng. Khi họ xóa key trên máy, app quay về key Secret (Demo).
 

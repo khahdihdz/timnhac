@@ -1,5 +1,5 @@
 # =====================================================================
-# Tìm Nhạc — GitHub Actions workflow mẫu / sample workflow
+# FindMusic — GitHub Actions workflow mẫu / sample workflow
 # =====================================================================
 # Đặt file này trong repo của bạn tại đúng đường dẫn:
 # Place this file in your repo at exactly this path:
@@ -48,7 +48,7 @@
 # restricted keys.
 # =====================================================================
 
-name: Deploy Tim Nhac to GitHub Pages
+name: Deploy FindMusic to GitHub Pages
 
 on:
   push:

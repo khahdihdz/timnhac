@@ -80,11 +80,11 @@ var I18N = {
     histNote: "Lưu tối đa 50 kết quả gần nhất trên máy này — đóng trang mở lại vẫn còn. Bấm vào một mục để xem lại chi tiết.",
     histEmptyHtml: "Chưa có bài hát nào được nhận diện.<br />Quay lại trang chính, bấm nút micro và để app nghe một đoạn nhạc nhé.",
     histNoMatch: "Không tìm thấy bài nào khớp với từ khóa này.",
-    footerHtml: "© 2026 Tìm Nhạc — nghe nhạc, biết ngay tên bài.<br />Nhận diện bởi <a href=\"https://audd.io\" target=\"_blank\" rel=\"noopener\">AudD</a> và <a href=\"https://acoustid.org\" target=\"_blank\" rel=\"noopener\">AcoustID</a> (miễn phí) · Cần hỗ trợ hoặc góp ý? Bấm nút <strong>Liên hệ</strong> ở góc dưới bên phải, hoặc nhắn qua <a href=\"https://facebook.com/khahdihdz\" target=\"_blank\" rel=\"noopener\">Facebook</a>.",
+    footerHtml: "© 2026 FindMusic — nghe nhạc, biết ngay tên bài.<br />Nhận diện bởi <a href=\"https://audd.io\" target=\"_blank\" rel=\"noopener\">AudD</a> và <a href=\"https://acoustid.org\" target=\"_blank\" rel=\"noopener\">AcoustID</a> (miễn phí) · Cần hỗ trợ hoặc góp ý? Bấm nút <strong>Liên hệ</strong> ở góc dưới bên phải, hoặc nhắn qua <a href=\"https://facebook.com/khahdihdz\" target=\"_blank\" rel=\"noopener\">Facebook</a>.",
     contactLabel: "Liên hệ",
     contactAria: "Liên hệ qua Facebook (mở tab mới)",
     settingsTitle: "Cài đặt",
-    settingsIntro: "Kết nối AudD và / hoặc AcoustID để nhận diện nhạc thật. Shazam không có API công khai, nên Tìm Nhạc dùng hai engine này: AudD mạnh với đoạn thu qua micro, AcoustID miễn phí và hợp với file nhạc sạch.",
+    settingsIntro: "Kết nối AudD và / hoặc AcoustID để nhận diện nhạc thật. Shazam không có API công khai, nên FindMusic dùng hai engine này: AudD mạnh với đoạn thu qua micro, AcoustID miễn phí và hợp với file nhạc sạch.",
     tokenLabel: "API token của AudD",
     tokenPh: "Dán api_token của bạn vào đây",
     tokenFineHtml: "Token được lưu trên máy này trong localStorage của trình duyệt và chỉ được gửi tới api.audd.io khi bạn nhận diện nhạc — không qua máy chủ trung gian nào khác. Lịch sử nhận diện cũng được lưu trên máy này, đóng trang mở lại vẫn còn. Bấm <strong>Xóa token</strong> để gỡ token khỏi máy.",
@@ -157,7 +157,7 @@ var I18N = {
     songPage: "Trang bài hát & lời",
     againBtn: "Nhận diện bài khác",
     shareBtn: "Chia sẻ kết quả",
-    shareBy: "Nhận diện bằng Tìm Nhạc",
+    shareBy: "Nhận diện bằng FindMusic",
     toastCopied: "Đã sao chép kết quả — dán vào nơi bạn muốn chia sẻ.",
     toastCopyFail: "Không sao chép được trên trình duyệt này.",
     demoCardTag: "Demo — chưa kết nối API thật",
@@ -252,11 +252,11 @@ var I18N = {
     histNote: "Keeps up to the 50 most recent results on this device — they are still here when you reopen the page. Tap an item to view it again.",
     histEmptyHtml: "No songs have been identified yet.<br />Go back to Home, tap the microphone button and let the app listen to a clip.",
     histNoMatch: "No songs match your search.",
-    footerHtml: "© 2026 Tìm Nhạc — hear a song, know its name.<br />Recognition powered by <a href=\"https://audd.io\" target=\"_blank\" rel=\"noopener\">AudD</a> and <a href=\"https://acoustid.org\" target=\"_blank\" rel=\"noopener\">AcoustID</a> (free) · Need help or have feedback? Tap the <strong>Contact</strong> button in the bottom-right corner, or message us on <a href=\"https://facebook.com/khahdihdz\" target=\"_blank\" rel=\"noopener\">Facebook</a>.",
+    footerHtml: "© 2026 FindMusic — hear a song, know its name.<br />Recognition powered by <a href=\"https://audd.io\" target=\"_blank\" rel=\"noopener\">AudD</a> and <a href=\"https://acoustid.org\" target=\"_blank\" rel=\"noopener\">AcoustID</a> (free) · Need help or have feedback? Tap the <strong>Contact</strong> button in the bottom-right corner, or message us on <a href=\"https://facebook.com/khahdihdz\" target=\"_blank\" rel=\"noopener\">Facebook</a>.",
     contactLabel: "Contact",
     contactAria: "Contact via Facebook (opens in a new tab)",
     settingsTitle: "Settings",
-    settingsIntro: "Connect AudD and / or AcoustID to identify real music. Shazam has no public API, so Tìm Nhạc uses these two engines: AudD is strong with microphone recordings, AcoustID is free and suits clean music files.",
+    settingsIntro: "Connect AudD and / or AcoustID to identify real music. Shazam has no public API, so FindMusic uses these two engines: AudD is strong with microphone recordings, AcoustID is free and suits clean music files.",
     tokenLabel: "Your AudD API token",
     tokenPh: "Paste your api_token here",
     tokenFineHtml: "The token is stored on this device in your browser's localStorage and is only sent to api.audd.io when you identify a song — never to any other server. Your recognition history is also stored on this device and is still here when you reopen the page. Tap <strong>Remove token</strong> to delete the token from this device.",
@@ -329,7 +329,7 @@ var I18N = {
     songPage: "Song page & lyrics",
     againBtn: "Identify another song",
     shareBtn: "Share result",
-    shareBy: "Identified with Tìm Nhạc",
+    shareBy: "Identified with FindMusic",
     toastCopied: "Result copied — paste it wherever you want to share.",
     toastCopyFail: "Couldn't copy in this browser.",
     demoCardTag: "Demo — not connected to the real API",
@@ -417,8 +417,8 @@ function applyLanguage(lang) {
   state.lang = lang === "en" ? "en" : "vi";
   document.documentElement.lang = state.lang;
   document.title = state.lang === "en"
-    ? "Tìm Nhạc — Song Finder: identify any song"
-    : "Tìm Nhạc — Nhận diện bài hát";
+    ? "FindMusic — Song Finder: identify any song"
+    : "FindMusic — Nhận diện bài hát";
   /* Only overwrite an element when a real translation exists. A missing key
      must never leak its raw key name (e.g. "navDonate") over the label that
      is already written in the HTML. */
