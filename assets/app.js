@@ -940,6 +940,19 @@ function startRecording() {
       if (e.data && e.data.size) state.chunks.push(e.data);
     });
     state.recorder.addEventListener("stop", onRecordStop);
+    try {
+      state.recorder.start(250);
+    } catch (e1) {
+      try {
+        state.recorder.start();
+      } catch (e2) {
+        stopStream();
+        showError(t("errMicTitle"),
+          fillTpl(t("errMicDetail"), { name: e2 && e2.name ? e2.name : "unknown" }));
+        setStatus(t("statusIdle"), t("statusIdleSub"));
+        return;
+      }
+    }
 
     var AC = window.AudioContext || window.webkitAudioContext;
     if (AC) {
