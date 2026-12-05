@@ -162,6 +162,7 @@ var I18N = {
     toastCopyFail: "Không sao chép được trên trình duyệt này.",
     demoCardTag: "Demo — chưa kết nối API thật",
     fileChosen: "Đã chọn: ",
+    fileRemoved: "File đã được loại bỏ khỏi bộ nhớ sau khi nhận diện xong.",
     toastHistDel: "Đã xóa khỏi lịch sử.",
     toastHistClear: "Đã xóa toàn bộ lịch sử.",
     delAria: "Xóa {t} khỏi lịch sử",
@@ -334,6 +335,7 @@ var I18N = {
     toastCopyFail: "Couldn't copy in this browser.",
     demoCardTag: "Demo — not connected to the real API",
     fileChosen: "Selected: ",
+    fileRemoved: "The file was removed from memory after identification.",
     toastHistDel: "Removed from history.",
     toastHistClear: "All history cleared.",
     delAria: "Remove {t} from history",
@@ -1061,6 +1063,18 @@ function handleFile(file) {
   identify(file, file.name, state.lastBlobUrl, "file");
 }
 
+/* Drop the uploaded file once identification is over: revoke its object
+   URL (the only handle the page keeps) and clear the chosen-file label.
+   Nothing of the file is stored anywhere else (history keeps metadata
+   only), so after this the page no longer holds the uploaded music. */
+function cleanupUploadedFile() {
+  if (state.lastBlobUrl) URL.revokeObjectURL(state.lastBlobUrl);
+  state.lastBlobUrl = null;
+  if (state.lastPlaybackUrl) state.lastPlaybackUrl = null;
+  els.fileInput.value = "";
+  els.fileName.textContent = t("fileRemoved");
+}
+
 /* Decode the file and, if longer than MAX_FILE_SECONDS, re-encode the first seconds as WAV. Falls back to the original file. */
 function trimAudioFile(file) {
   var AC = window.AudioContext || window.webkitAudioContext;
@@ -1137,6 +1151,7 @@ function identify(blob, filename, playbackUrl, source) {
     if (state.engine === "acoustid" && !state.acoustidKey) {
       // Forced AcoustID without a key: say so instead of faking a result.
       setBusy(false);
+      if (source === "file") cleanupUploadedFile();
       showError(t("errNoAcoustKeyTitle"), t("errNoAcoustKeyDetail"));
       setStatus(t("statusIdle"), t("statusIdleSub"));
       return;
@@ -1145,7 +1160,12 @@ function identify(blob, filename, playbackUrl, source) {
     setTimeout(function () {
       setBusy(false);
       var demo = demoResult();
-      renderResult(demo, playbackUrl, true);
+      if (source === "file") {
+        cleanupUploadedFile();
+        renderResult(demo, null, true);
+      } else {
+        renderResult(demo, playbackUrl, true);
+      }
       addHistory(demo, true);
       state.demoInfo = true;
       showInfo(demoInfoHtml());
@@ -1164,11 +1184,19 @@ function runEngine(order, idx, blob, filename, playbackUrl, source) {
     song.keySource = engineKeySource(eng);
     song.viaSecret = song.keySource === "deploy";
     setBusy(false);
-    renderResult(song, playbackUrl, false);
+    if (source === "file") {
+      // Uploaded file is dropped as soon as identification finishes;
+      // the result card therefore gets no playback of the upload.
+      cleanupUploadedFile();
+      renderResult(song, null, false);
+    } else {
+      renderResult(song, playbackUrl, false);
+    }
     addHistory(song, false);
   }).catch(function (err) {
     if (!isLast) { runEngine(order, idx + 1, blob, filename, playbackUrl, source); return; }
     setBusy(false);
+    if (source === "file") cleanupUploadedFile();
     handleIdentifyError(err, eng);
   });
 }
